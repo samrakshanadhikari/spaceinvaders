@@ -62,4 +62,27 @@ public class ImageSelection {
 
         return null;
     }
+    // Load shooter image from a resource in the repo (for preset Shooter 1 / 2 / 3)
+    public void setShooterImageFromResource(String resourcePath) {
+        try {
+            shooterImage = ImageIO.read(ImageSelection.class.getResource(resourcePath));
+        } catch (Exception e) {
+            GameExceptions.showErrorDialog(
+                "Failed to load shooter image from resource " + resourcePath + ": " + e.getMessage()
+            );
+        }
+    }
+
+    // Load shooter image from a URL typed by the user in the menu
+    public void setShooterImageFromUrl(String urlString) {
+        try {
+            URI uri = new URI(urlString);
+            shooterImage = ImageIO.read(uri.toURL());
+        } catch (Exception e) {
+            GameExceptions.showErrorDialog(
+                "Failed to load shooter image from URL: " + urlString + "\n" + e.getMessage()
+            );
+        }
+    }
+
 }
