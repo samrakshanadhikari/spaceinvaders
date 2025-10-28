@@ -65,11 +65,41 @@ public class ImageSelection {
     // Load shooter image from a resource in the repo (for preset Shooter 1 / 2 / 3)
     public void setShooterImageFromResource(String resourcePath) {
         try {
-            shooterImage = ImageIO.read(ImageSelection.class.getResource(resourcePath));
+            java.awt.Image img = null;
+
+            // Try classpath first (works when resources are bundled on classpath)
+            java.net.URL url = ImageSelection.class.getResource(resourcePath);
+            if (url != null) {
+                System.out.println("[ImageSelection] Loading shooter from CLASSPATH: " + resourcePath);
+                img = javax.imageio.ImageIO.read(url);
+            }
+    
+            // Fallback for VS Code "Run Main" where resources aren't on classpath
+            if (img == null) {
+                String filePath = resourcePath.startsWith("/")
+                        ? "src" + resourcePath
+                        : "src/" + resourcePath;
+                java.io.File f = new java.io.File(filePath);
+                if (f.exists()) {
+                    System.out.println("[ImageSelection] Loading shooter from FILESYSTEM: " + f.getAbsolutePath());
+                    img = javax.imageio.ImageIO.read(f);
+                }
+                else{
+                    System.out.println("[ImageSelection] Fallback file does NOT exist: " + f.getAbsolutePath());  
+                }
+            }
+    
+            if (img == null) {
+                throw new java.io.IOException("Unsupported or unreadable image: " + resourcePath);
+            }
+    
+            shooterImage = img;
+            System.out.println("[ImageSelection] Shooter image set successfully.");
         } catch (Exception e) {
             GameExceptions.showErrorDialog(
                 "Failed to load shooter image from resource " + resourcePath + ": " + e.getMessage()
             );
+            e.printStackTrace();
         }
     }
 
