@@ -114,5 +114,35 @@ public class ImageSelection {
             );
         }
     }
+    // --- Minimal invader loaders (no fallback) ---
+
+public void setInvaderImageFromResource(String resourcePath) {
+    try {
+        // Works when the resource is on the classpath (e.g., "/spaceinvaders/resources/InvaderImage2.png")
+        java.net.URL url = ImageSelection.class.getResource(resourcePath);
+        if (url == null) throw new java.io.IOException("Not found on classpath: " + resourcePath);
+        invaderImage = javax.imageio.ImageIO.read(url);
+    } catch (Exception e) {
+        GameExceptions.showErrorDialog(
+            "Failed to load invader image from resource " + resourcePath + ": " + e.getMessage()
+        );
+        e.printStackTrace();
+    }
+}
+
+public void setInvaderImageFromUrl(String urlString) {
+    try {
+        java.net.URI uri = new java.net.URI(urlString);
+        java.awt.Image img = javax.imageio.ImageIO.read(uri.toURL());
+        if (img == null) throw new java.io.IOException("URL did not return a readable image");
+        invaderImage = img;
+    } catch (Exception e) {
+        GameExceptions.showErrorDialog(
+            "Failed to load invader image from URL: " + urlString + "\n" + e.getMessage()
+        );
+        e.printStackTrace();
+    }
+}
+
 
 }
