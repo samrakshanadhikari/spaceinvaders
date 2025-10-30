@@ -11,7 +11,8 @@ public class GameMenuBar {
         JMenuBar bar = new JMenuBar();
   // Use the real Shooter menu with actions now
         bar.add(ShooterMenu.build(game));
-        bar.add(new JMenu("Invader Image"));
+        bar.add(InvaderMenu.build(game));
+
         bar.add(new JMenu("Bullet Type"));
         bar.add(new JMenu("Music"));
         return bar;
