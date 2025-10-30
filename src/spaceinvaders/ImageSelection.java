@@ -1,6 +1,6 @@
 package spaceinvaders;
 
-import java.awt.*;
+import java.awt.Image;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -21,10 +21,12 @@ public class ImageSelection {
     }
 
     public void setGameImages() {
-        shooterImage = loadImage("shooter", "./resources/ShooterImage.png");
-        invaderImage = loadImage("invader", "./resources/InvaderImage.png");
+         // Use classpath resources; these do NOT show any popups
+    setShooterImageFromResource("/spaceinvaders/resources/ShooterImage.png");
+    setInvaderImageFromResource("/spaceinvaders/resources/InvaderImage.png");
     }
 
+ // menus replace this; kept to show we modified existing code
     private static Image loadImage(String imageType, String defaultResourcePath) {
         String imageUrl = JOptionPane.showInputDialog(null,
                 "Enter URL for " + imageType + " image (or leave blank for default):");
