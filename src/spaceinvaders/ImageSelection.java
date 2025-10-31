@@ -11,6 +11,9 @@ import javax.swing.*;
 public class ImageSelection {
     private Image shooterImage;
     private Image invaderImage;
+    private Image bulletImage;
+public Image getBulletImage() { return bulletImage; }
+
 
     public Image getShooterImage() {
         return shooterImage;
@@ -25,7 +28,8 @@ public class ImageSelection {
     setShooterImageFromResource("/spaceinvaders/resources/ShooterImage.png");
     setInvaderImageFromResource("/spaceinvaders/resources/InvaderImage.png");
     }
-
+@Deprecated
+@SuppressWarnings("unused")
  // menus replace this; kept to show we modified existing code
     private static Image loadImage(String imageType, String defaultResourcePath) {
         String imageUrl = JOptionPane.showInputDialog(null,
@@ -132,6 +136,7 @@ public void setInvaderImageFromResource(String resourcePath) {
     }
 }
 
+
 public void setInvaderImageFromUrl(String urlString) {
     try {
         java.net.URI uri = new java.net.URI(urlString);
@@ -142,6 +147,30 @@ public void setInvaderImageFromUrl(String urlString) {
         GameExceptions.showErrorDialog(
             "Failed to load invader image from URL: " + urlString + "\n" + e.getMessage()
         );
+        e.printStackTrace();
+    }
+}
+public void setBulletImageFromResource(String resourcePath) {
+    try {
+        java.net.URL url = ImageSelection.class.getResource(resourcePath);
+        if (url == null) throw new java.io.IOException("Not found on classpath: " + resourcePath);
+        bulletImage = javax.imageio.ImageIO.read(url);
+    } catch (Exception e) {
+        GameExceptions.showErrorDialog(
+            "Failed to load bullet image from resource " + resourcePath + ": " + e.getMessage());
+        e.printStackTrace();
+    }
+}
+
+public void setBulletImageFromUrl(String urlString) {
+    try {
+        java.net.URI uri = new java.net.URI(urlString);
+        java.awt.Image img = javax.imageio.ImageIO.read(uri.toURL());
+        if (img == null) throw new java.io.IOException("URL did not return a readable image");
+        bulletImage = img;
+    } catch (Exception e) {
+        GameExceptions.showErrorDialog(
+            "Failed to load bullet image from URL: " + urlString + "\n" + e.getMessage());
         e.printStackTrace();
     }
 }
