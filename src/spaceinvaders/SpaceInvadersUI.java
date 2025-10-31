@@ -20,6 +20,13 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
     public static int breakpointcounter = 0;
+    // --- Bullet drawing mode (used by PaintingActions) ---
+    public enum BulletMode { TRIANGLE, CIRCLE, SQUARE, IMAGE }
+    private BulletMode bulletMode = BulletMode.TRIANGLE; // default
+
+    public BulletMode getBulletMode() { return bulletMode; }
+    public void setBulletMode(BulletMode mode) { this.bulletMode = mode; }
+
 
     // Constructor
     public SpaceInvadersUI() {
