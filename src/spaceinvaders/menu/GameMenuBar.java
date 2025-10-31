@@ -13,7 +13,7 @@ public class GameMenuBar {
         bar.add(ShooterMenu.build(game));
         bar.add(InvaderMenu.build(game));
 
-        bar.add(new JMenu("Bullet Type"));
+        bar.add(BulletMenu.build(game));
         bar.add(new JMenu("Music"));
         return bar;
     }
