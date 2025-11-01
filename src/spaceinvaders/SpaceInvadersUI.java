@@ -36,7 +36,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private BulletMode bulletMode = BulletMode.TRIANGLE; // default
     // --- Power-up effects ---
     private boolean rapidFireActive = false;
-    private boolean shieldActive = false;
+    private boolean slowInvadersActive = false;
     private boolean multiShotActive = false;
 
     public BulletMode getBulletMode() { return bulletMode; }
@@ -166,8 +166,8 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         return rapidFireActive;
     }
     
-    public boolean isShieldActive() {
-        return shieldActive;
+    public boolean isSlowInvadersActive() {
+        return slowInvadersActive;
     }
     
     public boolean isMultiShotActive() {
@@ -208,9 +208,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
                 rapidFireActive = true;
                 System.out.println("RAPID FIRE ACTIVATED!");
                 break;
-            case SHIELD:
-                shieldActive = true;
-                System.out.println("SHIELD ACTIVATED!");
+            case SLOW_INVADERS:
+                slowInvadersActive = true;
+                System.out.println("SLOW INVADERS ACTIVATED!");
                 break;
             case MULTI_SHOT:
                 multiShotActive = true;
@@ -228,9 +228,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
                 rapidFireActive = false;
                 System.out.println("Rapid fire expired");
                 break;
-            case SHIELD:
-                shieldActive = false;
-                System.out.println("Shield expired");
+            case SLOW_INVADERS:
+                slowInvadersActive = false;
+                System.out.println("Slow invaders expired");
                 break;
             case MULTI_SHOT:
                 multiShotActive = false;
