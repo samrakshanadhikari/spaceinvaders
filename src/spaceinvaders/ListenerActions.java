@@ -48,11 +48,12 @@ public class ListenerActions {
             game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
         }
 
-        // Move invaderboxes down
+        // Move invaderboxes down (slower if SLOW_INVADERS power-up is active)
+        int invaderSpeed = game.isSlowInvadersActive() ? 1 : 2; // Half speed when active
         Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
         while (invaderboxIterator.hasNext()) {
             SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
-            invaderbox.y += 2;
+            invaderbox.y += invaderSpeed;
             if (invaderbox.y > game.getHeight()) {
                 invaderboxIterator.remove(); // Remove invaderboxes that go off the screen
             }
