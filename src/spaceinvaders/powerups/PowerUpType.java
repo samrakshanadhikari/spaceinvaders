@@ -13,9 +13,9 @@ public enum PowerUpType {
     RAPID_FIRE("Rapid Fire", java.awt.Color.RED),
     
     /**
-     * Shield: Provides temporary invincibility 
+     * Slow Invaders: Makes invaders fall at half speed
      */
-    SHIELD("Shield", java.awt.Color.BLUE),
+    SLOW_INVADERS("Slow Invaders", java.awt.Color.GREEN),
     
     /**
      * Multi Shot: Fires multiple bullets at once
