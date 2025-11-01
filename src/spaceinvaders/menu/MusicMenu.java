@@ -31,11 +31,11 @@ public class MusicMenu {
             }
         });
 
-        // Preset Music 2 (using same file for now - you can change later)
+        // Preset Music 2
         JMenuItem music2 = new JMenuItem("Music Track 2");
         music2.addActionListener(e -> {
             try {
-                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.wav");
+                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track2.wav");
                 JOptionPane.showMessageDialog(null, 
                     "Now playing: Track 2", 
                     "Music Playing", 
@@ -47,11 +47,11 @@ public class MusicMenu {
             }
         });
 
-        // Preset Music 3 (using same file for now - you can change later)
+        // Preset Music 3
         JMenuItem music3 = new JMenuItem("Music Track 3");
         music3.addActionListener(e -> {
             try {
-                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.wav");
+                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track3.wav");
                 JOptionPane.showMessageDialog(null, 
                     "Now playing: Track 3", 
                     "Music Playing", 
