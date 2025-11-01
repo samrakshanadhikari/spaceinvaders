@@ -94,8 +94,8 @@ public class PowerUpMenu {
             String message = "Power-Up Types:\n\n" +
                 "🔴 RAPID FIRE (Red)\n" +
                 "  - Shoot 3x faster!\n\n" +
-                "🔵 SHIELD (Blue)\n" +
-                "  - Temporary invincibility\n\n" +
+                "🟢 SLOW INVADERS (Green)\n" +
+                "  - Invaders fall at half speed!\n\n" +
                 "🟡 MULTI-SHOT (Yellow)\n" +
                 "  - Fire 3 bullets at once!\n\n" +
                 "Destroy invaders to spawn power-ups.\n" +
