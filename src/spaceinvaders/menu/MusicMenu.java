@@ -19,7 +19,7 @@ public class MusicMenu {
         JMenuItem music1 = new JMenuItem("Music Track 1");
         music1.addActionListener(e -> {
             try {
-                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.mp3");
+                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.wav");
                 JOptionPane.showMessageDialog(null, 
                     "Now playing: Track 1", 
                     "Music Playing", 
@@ -27,6 +27,7 @@ public class MusicMenu {
             } catch (MusicException ex) {
                 GameExceptions.showErrorDialog(
                     "Failed to play Music Track 1:\n" + ex.getMessage());
+                ex.printStackTrace(); // Print stack trace for debugging
             }
         });
 
@@ -34,7 +35,7 @@ public class MusicMenu {
         JMenuItem music2 = new JMenuItem("Music Track 2");
         music2.addActionListener(e -> {
             try {
-                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.mp3");
+                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.wav");
                 JOptionPane.showMessageDialog(null, 
                     "Now playing: Track 2", 
                     "Music Playing", 
@@ -42,6 +43,7 @@ public class MusicMenu {
             } catch (MusicException ex) {
                 GameExceptions.showErrorDialog(
                     "Failed to play Music Track 2:\n" + ex.getMessage());
+                ex.printStackTrace();
             }
         });
 
@@ -49,7 +51,7 @@ public class MusicMenu {
         JMenuItem music3 = new JMenuItem("Music Track 3");
         music3.addActionListener(e -> {
             try {
-                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.mp3");
+                game.getMusicPlayer().playFromResource("/spaceinvaders/resources/music/track1.wav");
                 JOptionPane.showMessageDialog(null, 
                     "Now playing: Track 3", 
                     "Music Playing", 
@@ -57,6 +59,7 @@ public class MusicMenu {
             } catch (MusicException ex) {
                 GameExceptions.showErrorDialog(
                     "Failed to play Music Track 3:\n" + ex.getMessage());
+                ex.printStackTrace();
             }
         });
 
