@@ -13,6 +13,7 @@ public class GameMenuBar {
         bar.add(InvaderMenu.build(game));
         bar.add(BulletMenu.build(game));
         bar.add(MusicMenu.build(game));
+        bar.add(PowerUpMenu.build(game));
         return bar;
     }
     
