@@ -5,6 +5,7 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
+import spaceinvaders.audio.MusicPlayer;
 
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
@@ -16,6 +17,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private final ListenerActions listenerActions;
     public final ImageSelection imageSelection;
     private final PaintingActions paintingActions;
+    private final MusicPlayer musicPlayer;
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
@@ -40,6 +42,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         listenerActions = new ListenerActions();
         imageSelection = new ImageSelection();
         paintingActions = new PaintingActions();
+        musicPlayer = new MusicPlayer();
         // For debugging
 
         // Set images
@@ -106,6 +109,10 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
     public void setShooter_X_Coordinate(int shooter_X) {
         shooter_X_Coordinate = shooter_X;
+    }
+
+    public MusicPlayer getMusicPlayer() {
+        return musicPlayer;
     }
 
     // These are the characters or objects used in the game. Create a shooter class
