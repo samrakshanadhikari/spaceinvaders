@@ -17,6 +17,22 @@ public class ListenerActions {
             game.setShooter_X_Coordinate(shooter_X_Coordinate + 5);
         }
 
+        // Continuous shooting - shoot while space is held
+        if (game.spacePressed && game.getShootingCooldown() <= 0) {
+            // Create bullet
+            int shooter_width = game.getShooterWidth();
+            int shooter_height = game.getShooterHeight();
+            game.bullets.add(
+                game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+            // Reset cooldown
+            game.setShootingCooldown(game.getShootingDelay());
+        }
+        
+        // Decrement cooldown every frame
+        if (game.getShootingCooldown() > 0) {
+            game.setShootingCooldown(game.getShootingCooldown() - 1);
+        }
+
         // Add new falling invaderboxs randomly
         if (game.random.nextInt(100) < 2) {
             int x = game.random.nextInt(game.getWidth());
@@ -61,7 +77,6 @@ public class ListenerActions {
     }
 
     public void keyPressed(KeyEvent e, SpaceInvadersUI game) {
-
         int key = e.getKeyCode();
         if (key == KeyEvent.VK_LEFT) {
             game.moveLeft = true;
@@ -70,11 +85,7 @@ public class ListenerActions {
             game.moveRight = true;
         }
         if (key == KeyEvent.VK_SPACE) {
-            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-            int shooter_width = game.getShooterWidth();
-            int shooter_height = game.getShooterHeight();
-            game.bullets.add(
-                    game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+            game.spacePressed = true;
         }
     }
 
@@ -85,6 +96,9 @@ public class ListenerActions {
         }
         if (key == KeyEvent.VK_RIGHT) {
             game.moveRight = false;
+        }
+        if (key == KeyEvent.VK_SPACE) {
+            game.spacePressed = false;
         }
     }
 }
