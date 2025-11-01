@@ -116,6 +116,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
         // Draw bullets (bullets)
         paintingActions.drawBullets(g, bullets, getBulletMode(), imageSelection.getBulletImage());
+        
+        // Draw power-ups (falling collectibles)
+        paintingActions.drawPowerUps(g, this);
+        
+        // Draw active effect indicator
+        paintingActions.drawActiveEffects(g, this);
 
     }
 
