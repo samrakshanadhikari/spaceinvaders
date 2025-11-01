@@ -13,7 +13,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public ArrayList<InvaderBox> invaderboxes;
     public ArrayList<Bullet> bullets;
     public Random random;
-    public boolean moveLeft, moveRight;
+    public boolean moveLeft, moveRight, spacePressed;
     private final ListenerActions listenerActions;
     public final ImageSelection imageSelection;
     private final PaintingActions paintingActions;
@@ -22,6 +22,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
     public static int breakpointcounter = 0;
+    // Shooting rate limiter - counts frames since last shot
+    private int shootingCooldown = 0;
+    private static final int SHOOTING_DELAY = 15; // Shoot every 15 frames (~300ms at 20ms/frame)
     // --- Bullet drawing mode (used by PaintingActions) ---
     public enum BulletMode { TRIANGLE, CIRCLE, SQUARE, IMAGE }
     private BulletMode bulletMode = BulletMode.TRIANGLE; // default
@@ -39,6 +42,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         random = new Random();
         moveLeft = false;
         moveRight = false;
+        spacePressed = false;
         listenerActions = new ListenerActions();
         imageSelection = new ImageSelection();
         paintingActions = new PaintingActions();
@@ -113,6 +117,18 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
     public MusicPlayer getMusicPlayer() {
         return musicPlayer;
+    }
+
+    public int getShootingCooldown() {
+        return shootingCooldown;
+    }
+
+    public void setShootingCooldown(int cooldown) {
+        this.shootingCooldown = cooldown;
+    }
+
+    public int getShootingDelay() {
+        return SHOOTING_DELAY;
     }
 
     // These are the characters or objects used in the game. Create a shooter class
