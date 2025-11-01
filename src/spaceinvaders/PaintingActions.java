@@ -1,6 +1,8 @@
 package spaceinvaders;
 
 import java.awt.*;
+import spaceinvaders.powerups.PowerUp;
+import spaceinvaders.powerups.PowerUpType;
 
 public class PaintingActions {
 
@@ -27,35 +29,92 @@ public class PaintingActions {
     }
 
     public void drawBullets(Graphics g,
-    java.util.List<SpaceInvadersUI.Bullet> bullets,
-    SpaceInvadersUI.BulletMode mode,
-    Image bulletImg) {
-for (SpaceInvadersUI.Bullet bullet : bullets) {
-switch (mode) {
-case TRIANGLE -> {
-g.setColor(Color.YELLOW);
-int[] x = { bullet.x, bullet.x - 5, bullet.x + 5 };
-int[] y = { bullet.y, bullet.y + 10, bullet.y + 10 };
-g.fillPolygon(x, y, 3);
-}
-case CIRCLE -> {
-g.setColor(Color.CYAN);
-g.fillOval(bullet.x - 4, bullet.y - 4, 8, 8);
-}
-case SQUARE -> {
-g.setColor(Color.GREEN);
-g.fillRect(bullet.x - 4, bullet.y - 4, 8, 8);
-}
-case IMAGE -> {
-if (bulletImg != null) {
-g.drawImage(bulletImg, bullet.x - 6, bullet.y - 6, 12, 12, null);
-} else {
-// fallback if image not set
-g.setColor(Color.ORANGE);
-g.fillRect(bullet.x - 3, bullet.y - 3, 6, 6);
-}
-}
-}
-}
-}
+            java.util.List<SpaceInvadersUI.Bullet> bullets,
+            SpaceInvadersUI.BulletMode mode,
+            Image bulletImg) {
+        for (SpaceInvadersUI.Bullet bullet : bullets) {
+            switch (mode) {
+                case TRIANGLE -> {
+                    g.setColor(Color.YELLOW);
+                    int[] x = { bullet.x, bullet.x - 5, bullet.x + 5 };
+                    int[] y = { bullet.y, bullet.y + 10, bullet.y + 10 };
+                    g.fillPolygon(x, y, 3);
+                }
+                case CIRCLE -> {
+                    g.setColor(Color.CYAN);
+                    g.fillOval(bullet.x - 4, bullet.y - 4, 8, 8);
+                }
+                case SQUARE -> {
+                    g.setColor(Color.GREEN);
+                    g.fillRect(bullet.x - 4, bullet.y - 4, 8, 8);
+                }
+                case IMAGE -> {
+                    if (bulletImg != null) {
+                        g.drawImage(bulletImg, bullet.x - 6, bullet.y - 6, 12, 12, null);
+                    } else {
+                        // fallback if image not set
+                        g.setColor(Color.ORANGE);
+                        g.fillRect(bullet.x - 3, bullet.y - 3, 6, 6);
+                    }
+                }
+            }
+        }
+    }
+    
+    /**
+     * Draws all active power-ups on the screen
+     * 
+     * @param g Graphics context
+     * @param game Game instance with power-up manager
+     */
+    public void drawPowerUps(Graphics g, SpaceInvadersUI game) {
+        java.util.ArrayList<PowerUp> powerUps = game.getPowerUpManager().getActivePowerUps();
+        
+        for (PowerUp powerUp : powerUps) {
+            // Set color based on power-up type
+            g.setColor(powerUp.getType().getColor());
+            
+            // Draw as filled circle with border
+            g.fillOval(powerUp.getX(), powerUp.getY(), powerUp.getSize(), powerUp.getSize());
+            
+            // Draw border
+            g.setColor(Color.WHITE);
+            g.drawOval(powerUp.getX(), powerUp.getY(), powerUp.getSize(), powerUp.getSize());
+            
+            // Draw star symbol in center (simple)
+            g.setColor(Color.WHITE);
+            int centerX = powerUp.getX() + powerUp.getSize() / 2;
+            int centerY = powerUp.getY() + powerUp.getSize() / 2;
+            g.fillOval(centerX - 3, centerY - 3, 6, 6);
+        }
+    }
+    
+    /**
+     * Draws active power-up effect indicators at the top of the screen
+     * 
+     * @param g Graphics context
+     * @param game Game instance
+     */
+    public void drawActiveEffects(Graphics g, SpaceInvadersUI game) {
+        PowerUpType currentEffect = game.getPowerUpManager().getCurrentEffect();
+        
+        if (currentEffect != null) {
+            // Draw indicator box at top of screen
+            g.setColor(new Color(0, 0, 0, 180)); // Semi-transparent black
+            g.fillRect(10, 10, 200, 40);
+            
+            // Draw border in effect color
+            g.setColor(currentEffect.getColor());
+            g.drawRect(10, 10, 200, 40);
+            
+            // Draw effect name
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.BOLD, 14));
+            g.drawString("ACTIVE: " + currentEffect.getDisplayName(), 20, 30);
+            
+            // Draw colored indicator circle
+            g.setColor(currentEffect.getColor());
+            g.fillOval(170, 20, 15, 15);
+        }
+    }
 }
