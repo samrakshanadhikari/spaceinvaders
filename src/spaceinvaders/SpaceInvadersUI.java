@@ -2,10 +2,14 @@ package spaceinvaders;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.Random;
 import javax.swing.*;
 import spaceinvaders.audio.MusicPlayer;
+import spaceinvaders.powerups.PowerUpManager;
+import spaceinvaders.powerups.PowerUpType;
 
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
@@ -18,6 +22,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     public final ImageSelection imageSelection;
     private final PaintingActions paintingActions;
     private final MusicPlayer musicPlayer;
+    private final PowerUpManager powerUpManager;
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
@@ -25,9 +30,14 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // Shooting rate limiter - counts frames since last shot
     private int shootingCooldown = 0;
     private static final int SHOOTING_DELAY = 15; // Shoot every 15 frames (~300ms at 20ms/frame)
+    private static final int RAPID_FIRE_DELAY = 5; // Faster shooting when rapid fire active
     // --- Bullet drawing mode (used by PaintingActions) ---
     public enum BulletMode { TRIANGLE, CIRCLE, SQUARE, IMAGE }
     private BulletMode bulletMode = BulletMode.TRIANGLE; // default
+    // --- Power-up effects ---
+    private boolean rapidFireActive = false;
+    private boolean slowInvadersActive = false;
+    private boolean multiShotActive = false;
 
     public BulletMode getBulletMode() { return bulletMode; }
     public void setBulletMode(BulletMode mode) { this.bulletMode = mode; }
@@ -47,6 +57,16 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         imageSelection = new ImageSelection();
         paintingActions = new PaintingActions();
         musicPlayer = new MusicPlayer();
+        powerUpManager = new PowerUpManager();
+        
+        // Set up PropertyChangeListener for power-up events
+        powerUpManager.addPropertyChangeListener(new PropertyChangeListener() {
+            @Override
+            public void propertyChange(PropertyChangeEvent evt) {
+                handlePowerUpEvent(evt);
+            }
+        });
+        
         // For debugging
 
         // Set images
@@ -96,6 +116,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
         // Draw bullets (bullets)
         paintingActions.drawBullets(g, bullets, getBulletMode(), imageSelection.getBulletImage());
+        
+        // Draw power-ups (falling collectibles)
+        paintingActions.drawPowerUps(g, this);
+        
+        // Draw active effect indicator
+        paintingActions.drawActiveEffects(g, this);
 
     }
 
@@ -128,7 +154,89 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     }
 
     public int getShootingDelay() {
-        return SHOOTING_DELAY;
+        // Return faster delay if rapid fire is active
+        return rapidFireActive ? RAPID_FIRE_DELAY : SHOOTING_DELAY;
+    }
+
+    public PowerUpManager getPowerUpManager() {
+        return powerUpManager;
+    }
+    
+    public boolean isRapidFireActive() {
+        return rapidFireActive;
+    }
+    
+    public boolean isSlowInvadersActive() {
+        return slowInvadersActive;
+    }
+    
+    public boolean isMultiShotActive() {
+        return multiShotActive;
+    }
+    
+    /**
+     * Handles PropertyChangeEvents from PowerUpManager
+     * This is the PropertyChangeListener implementation
+     */
+    private void handlePowerUpEvent(PropertyChangeEvent evt) {
+        String propertyName = evt.getPropertyName();
+        
+        switch (propertyName) {
+            case "powerUpCollected":
+                PowerUpType collectedType = (PowerUpType) evt.getNewValue();
+                System.out.println("Power-up collected: " + collectedType.getDisplayName());
+                break;
+                
+            case "effectActive":
+                PowerUpType activeType = (PowerUpType) evt.getNewValue();
+                activatePowerUpEffect(activeType);
+                break;
+                
+            case "effectExpired":
+                PowerUpType expiredType = (PowerUpType) evt.getOldValue();
+                deactivatePowerUpEffect(expiredType);
+                break;
+        }
+    }
+    
+    /**
+     * Activates the effect of a power-up
+     */
+    private void activatePowerUpEffect(PowerUpType type) {
+        switch (type) {
+            case RAPID_FIRE:
+                rapidFireActive = true;
+                System.out.println("RAPID FIRE ACTIVATED!");
+                break;
+            case SLOW_INVADERS:
+                slowInvadersActive = true;
+                System.out.println("SLOW INVADERS ACTIVATED!");
+                break;
+            case MULTI_SHOT:
+                multiShotActive = true;
+                System.out.println("MULTI-SHOT ACTIVATED!");
+                break;
+        }
+    }
+    
+    /**
+     * Deactivates the effect of a power-up
+     */
+    private void deactivatePowerUpEffect(PowerUpType type) {
+        switch (type) {
+            case RAPID_FIRE:
+                rapidFireActive = false;
+                System.out.println("Rapid fire expired");
+                break;
+            case SLOW_INVADERS:
+                slowInvadersActive = false;
+                System.out.println("Slow invaders expired");
+                break;
+            case MULTI_SHOT:
+                multiShotActive = false;
+                System.out.println("Multi-shot expired");
+                break;
+        }
     }
 
     // These are the characters or objects used in the game. Create a shooter class

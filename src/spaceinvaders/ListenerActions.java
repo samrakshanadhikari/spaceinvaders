@@ -19,12 +19,21 @@ public class ListenerActions {
 
         // Continuous shooting - shoot while space is held
         if (game.spacePressed && game.getShootingCooldown() <= 0) {
-            // Create bullet
             int shooter_width = game.getShooterWidth();
             int shooter_height = game.getShooterHeight();
-            game.bullets.add(
-                game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
-            // Reset cooldown
+            int bulletY = game.getHeight() - shooter_height;
+            
+            // Multi-shot power-up: fire 3 bullets
+            if (game.isMultiShotActive()) {
+                game.bullets.add(game.new Bullet(shooter_X_Coordinate + shooter_width / 2, bulletY));
+                game.bullets.add(game.new Bullet(shooter_X_Coordinate + shooter_width / 2 - 15, bulletY));
+                game.bullets.add(game.new Bullet(shooter_X_Coordinate + shooter_width / 2 + 15, bulletY));
+            } else {
+                // Normal single bullet
+                game.bullets.add(game.new Bullet(shooter_X_Coordinate + shooter_width / 2, bulletY));
+            }
+            
+            // Reset cooldown (faster if rapid fire active)
             game.setShootingCooldown(game.getShootingDelay());
         }
         
@@ -39,11 +48,12 @@ public class ListenerActions {
             game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
         }
 
-        // Move invaderboxes down
+        // Move invaderboxes down (slower if SLOW_INVADERS power-up is active)
+        int invaderSpeed = game.isSlowInvadersActive() ? 1 : 2; // Half speed when active
         Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
         while (invaderboxIterator.hasNext()) {
             SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
-            invaderbox.y += 2;
+            invaderbox.y += invaderSpeed;
             if (invaderbox.y > game.getHeight()) {
                 invaderboxIterator.remove(); // Remove invaderboxes that go off the screen
             }
@@ -68,12 +78,25 @@ public class ListenerActions {
                 SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
                 if (new Rectangle(bullet.x - 5, bullet.y, 10, 10).intersects(
                         new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
+                    
+                    // Spawn power-up at invader location (before removing it)
+                    game.getPowerUpManager().trySpawnPowerUp(invaderbox.x, invaderbox.y);
+                    
                     bulletIterator.remove();
                     invaderboxIterator.remove();
                     break;
                 }
             }
         }
+        
+        // Update power-ups (falling animation and collision detection)
+        game.getPowerUpManager().updatePowerUps(
+            shooter_X_Coordinate, 
+            game.getHeight() - game.getShooterHeight(),
+            shooter_Width, 
+            game.getShooterHeight(),
+            game.getHeight()
+        );
     }
 
     public void keyPressed(KeyEvent e, SpaceInvadersUI game) {
