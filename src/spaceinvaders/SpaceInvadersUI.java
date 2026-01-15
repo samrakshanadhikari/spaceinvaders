@@ -44,6 +44,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int highScore = 0;
     private static final int POINTS_PER_INVADER = 10;
     private static final String HIGH_SCORE_FILE = "highscore.dat";
+    
+    // --- Game Over state ---
+    private boolean gameOver = false;
 
     public BulletMode getBulletMode() { return bulletMode; }
     public void setBulletMode(BulletMode mode) { this.bulletMode = mode; }
@@ -90,7 +93,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     // Perhaps change this to specifically look for timer event or move all code to
     // ListenerActions and add overloading
     public void actionPerformed(ActionEvent e) {
-        listenerActions.updatePositions(this);
+        if (!gameOver) {
+            listenerActions.updatePositions(this);
+        }
         repaint();
     }
 
@@ -134,6 +139,11 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         
         // Draw score
         paintingActions.drawScore(g, this);
+        
+        // Draw game over screen if game is over
+        if (gameOver) {
+            paintingActions.drawGameOver(g, this);
+        }
 
     }
 
@@ -194,6 +204,30 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     
     public int getHighScore() {
         return highScore;
+    }
+    
+    public boolean isGameOver() {
+        return gameOver;
+    }
+    
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
+    }
+    
+    /**
+     * Restarts the game - resets score, clears entities, resumes game
+     */
+    public void restartGame() {
+        gameOver = false;
+        score = 0;
+        invaderboxes.clear();
+        bullets.clear();
+        shooter_X_Coordinate = 200;
+        // Deactivate all power-ups
+        rapidFireActive = false;
+        slowInvadersActive = false;
+        multiShotActive = false;
+        powerUpManager.clearActivePowerUps();
     }
     
     /**
