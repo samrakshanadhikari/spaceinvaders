@@ -79,6 +79,9 @@ public class ListenerActions {
                 if (new Rectangle(bullet.x - 5, bullet.y, 10, 10).intersects(
                         new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
                     
+                    // Add score for destroying invader
+                    game.addScore(game.getPointsPerInvader());
+                    
                     // Spawn power-up at invader location (before removing it)
                     game.getPowerUpManager().trySpawnPowerUp(invaderbox.x, invaderbox.y);
                     

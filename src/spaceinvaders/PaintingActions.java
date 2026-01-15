@@ -117,4 +117,32 @@ public class PaintingActions {
             g.fillOval(170, 20, 15, 15);
         }
     }
+    
+    /**
+     * Draws the current score and high score at the top-right of the screen
+     * 
+     * @param g Graphics context
+     * @param game Game instance
+     */
+    public void drawScore(Graphics g, SpaceInvadersUI game) {
+        // Set font and color
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 18));
+        
+        // Get score values
+        int score = game.getScore();
+        int highScore = game.getHighScore();
+        
+        // Draw current score at top-right
+        String scoreText = "Score: " + score;
+        int scoreWidth = g.getFontMetrics().stringWidth(scoreText);
+        g.drawString(scoreText, game.getWidth() - scoreWidth - 20, 30);
+        
+        // Draw high score below current score
+        g.setFont(new Font("Arial", Font.PLAIN, 14));
+        g.setColor(new Color(255, 215, 0)); // Gold color for high score
+        String highScoreText = "High: " + highScore;
+        int highScoreWidth = g.getFontMetrics().stringWidth(highScoreText);
+        g.drawString(highScoreText, game.getWidth() - highScoreWidth - 20, 50);
+    }
 }

@@ -38,6 +38,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private boolean rapidFireActive = false;
     private boolean slowInvadersActive = false;
     private boolean multiShotActive = false;
+    
+    // --- Scoring system ---
+    private int score = 0;
+    private int highScore = 0;
+    private static final int POINTS_PER_INVADER = 10;
+    private static final String HIGH_SCORE_FILE = "highscore.dat";
 
     public BulletMode getBulletMode() { return bulletMode; }
     public void setBulletMode(BulletMode mode) { this.bulletMode = mode; }
@@ -58,6 +64,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         paintingActions = new PaintingActions();
         musicPlayer = new MusicPlayer();
         powerUpManager = new PowerUpManager();
+        
+        // Load high score from file
+        loadHighScore();
         
         // Set up PropertyChangeListener for power-up events
         powerUpManager.addPropertyChangeListener(new PropertyChangeListener() {
@@ -122,6 +131,9 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         
         // Draw active effect indicator
         paintingActions.drawActiveEffects(g, this);
+        
+        // Draw score
+        paintingActions.drawScore(g, this);
 
     }
 
@@ -172,6 +184,71 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     
     public boolean isMultiShotActive() {
         return multiShotActive;
+    }
+    
+    // --- Scoring methods ---
+    
+    public int getScore() {
+        return score;
+    }
+    
+    public int getHighScore() {
+        return highScore;
+    }
+    
+    /**
+     * Adds points to the current score
+     * @param points Number of points to add
+     */
+    public void addScore(int points) {
+        score += points;
+        if (score > highScore) {
+            highScore = score;
+            saveHighScore();
+        }
+    }
+    
+    /**
+     * Gets points awarded for destroying an invader
+     * @return Points per invader
+     */
+    public int getPointsPerInvader() {
+        return POINTS_PER_INVADER;
+    }
+    
+    /**
+     * Resets the current score (for new game)
+     */
+    public void resetScore() {
+        score = 0;
+    }
+    
+    /**
+     * Loads high score from file
+     */
+    private void loadHighScore() {
+        try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                new java.io.FileReader(HIGH_SCORE_FILE))) {
+            String line = reader.readLine();
+            if (line != null) {
+                highScore = Integer.parseInt(line.trim());
+            }
+        } catch (java.io.IOException | NumberFormatException e) {
+            // File doesn't exist or is invalid - start with 0
+            highScore = 0;
+        }
+    }
+    
+    /**
+     * Saves high score to file
+     */
+    private void saveHighScore() {
+        try (java.io.PrintWriter writer = new java.io.PrintWriter(
+                new java.io.FileWriter(HIGH_SCORE_FILE))) {
+            writer.println(highScore);
+        } catch (java.io.IOException e) {
+            System.err.println("Failed to save high score: " + e.getMessage());
+        }
     }
     
     /**
