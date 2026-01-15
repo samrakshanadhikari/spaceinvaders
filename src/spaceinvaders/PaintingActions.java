@@ -145,4 +145,52 @@ public class PaintingActions {
         int highScoreWidth = g.getFontMetrics().stringWidth(highScoreText);
         g.drawString(highScoreText, game.getWidth() - highScoreWidth - 20, 50);
     }
+    
+    /**
+     * Draws the game over screen with final score and restart instructions
+     * 
+     * @param g Graphics context
+     * @param game Game instance
+     */
+    public void drawGameOver(Graphics g, SpaceInvadersUI game) {
+        // Semi-transparent overlay
+        g.setColor(new Color(0, 0, 0, 200));
+        g.fillRect(0, 0, game.getWidth(), game.getHeight());
+        
+        // Game Over title
+        g.setColor(Color.RED);
+        g.setFont(new Font("Arial", Font.BOLD, 48));
+        String gameOverText = "GAME OVER";
+        int titleWidth = g.getFontMetrics().stringWidth(gameOverText);
+        g.drawString(gameOverText, (game.getWidth() - titleWidth) / 2, game.getHeight() / 2 - 80);
+        
+        // Final Score
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 32));
+        String scoreText = "Final Score: " + game.getScore();
+        int scoreWidth = g.getFontMetrics().stringWidth(scoreText);
+        g.drawString(scoreText, (game.getWidth() - scoreWidth) / 2, game.getHeight() / 2 - 20);
+        
+        // High Score
+        if (game.getScore() >= game.getHighScore()) {
+            g.setColor(new Color(255, 215, 0)); // Gold
+            g.setFont(new Font("Arial", Font.BOLD, 24));
+            String newHighScore = "NEW HIGH SCORE!";
+            int highScoreWidth = g.getFontMetrics().stringWidth(newHighScore);
+            g.drawString(newHighScore, (game.getWidth() - highScoreWidth) / 2, game.getHeight() / 2 + 20);
+        } else {
+            g.setColor(new Color(200, 200, 200));
+            g.setFont(new Font("Arial", Font.PLAIN, 20));
+            String highScoreText = "High Score: " + game.getHighScore();
+            int highScoreWidth = g.getFontMetrics().stringWidth(highScoreText);
+            g.drawString(highScoreText, (game.getWidth() - highScoreWidth) / 2, game.getHeight() / 2 + 20);
+        }
+        
+        // Restart instructions
+        g.setColor(Color.CYAN);
+        g.setFont(new Font("Arial", Font.PLAIN, 20));
+        String restartText = "Press 'R' to Restart";
+        int restartWidth = g.getFontMetrics().stringWidth(restartText);
+        g.drawString(restartText, (game.getWidth() - restartWidth) / 2, game.getHeight() / 2 + 80);
+    }
 }
