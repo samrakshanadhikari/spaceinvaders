@@ -227,5 +227,16 @@ public class PowerUpManager {
     public boolean hasActiveEffect() {
         return currentEffect != null;
     }
+    
+    /**
+     * Clears all active power-ups and effects (used when restarting game)
+     */
+    public void clearActivePowerUps() {
+        activePowerUps.clear();
+        if (effectTimer != null && effectTimer.isRunning()) {
+            effectTimer.stop();
+        }
+        deactivateEffect();
+    }
 }
 
