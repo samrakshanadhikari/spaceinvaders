@@ -54,6 +54,26 @@ public class ListenerActions {
         while (invaderboxIterator.hasNext()) {
             SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
             invaderbox.y += invaderSpeed;
+            
+            // Check if invader reached the bottom (hits shooter area)
+            int shooterY = game.getHeight() - game.getShooterHeight();
+            if (invaderbox.y + invaderbox.size >= shooterY) {
+                // Check if invader collides with shooter
+                Rectangle invaderRect = new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size);
+                Rectangle shooterRect = new Rectangle(
+                    shooter_X_Coordinate, 
+                    shooterY, 
+                    shooter_Width, 
+                    game.getShooterHeight()
+                );
+                
+                if (invaderRect.intersects(shooterRect)) {
+                    // Game Over - invader hit the shooter!
+                    game.setGameOver(true);
+                    return;
+                }
+            }
+            
             if (invaderbox.y > game.getHeight()) {
                 invaderboxIterator.remove(); // Remove invaderboxes that go off the screen
             }
@@ -79,6 +99,9 @@ public class ListenerActions {
                 if (new Rectangle(bullet.x - 5, bullet.y, 10, 10).intersects(
                         new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
                     
+                    // Add score for destroying invader
+                    game.addScore(game.getPointsPerInvader());
+                    
                     // Spawn power-up at invader location (before removing it)
                     game.getPowerUpManager().trySpawnPowerUp(invaderbox.x, invaderbox.y);
                     
@@ -101,6 +124,16 @@ public class ListenerActions {
 
     public void keyPressed(KeyEvent e, SpaceInvadersUI game) {
         int key = e.getKeyCode();
+        
+        // If game over, only allow restart with R key
+        if (game.isGameOver()) {
+            if (key == KeyEvent.VK_R) {
+                game.restartGame();
+            }
+            return;
+        }
+        
+        // Normal game controls
         if (key == KeyEvent.VK_LEFT) {
             game.moveLeft = true;
         }

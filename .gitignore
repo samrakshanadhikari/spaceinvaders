@@ -2,3 +2,9 @@
 src/.DS_Store
 
 .DS_Store
+
+# Compiled classes
+bin/
+
+# Game data
+highscore.dat
